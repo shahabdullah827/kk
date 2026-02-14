@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>For Khadija ❤️ A Valentine's Promise</title>
+    <style>
+        /* reset & base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 40%, #ffe9f0 0%, #f9dbe4 70%, #fbc1d1 100%);
+            padding: 15px;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Floating decorative elements */
+        .floating-heart {
+            position: fixed;
+            font-size: clamp(40px, 12vw, 110px);
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 0 5px rgba(255,120,160,0.3));
+            animation: levitate 14s infinite alternate ease-in-out;
+        }
+
+        .heart-1 { top: 3%; left: 2%; animation-delay: 0s; }
+        .heart-2 { bottom: 5%; right: 3%; animation-delay: 2s; transform: rotate(15deg); }
+        .heart-3 { top: 15%; right: 8%; animation-delay: 5s; font-size: 70px; }
+
+        @keyframes levitate {
+            0% { transform: translateY(0) rotate(-5deg); }
+            100% { transform: translateY(-40px) rotate(10deg); }
+        }
+
+        /* main card — elegant glass with rose gold border */
+        .proposal-card {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 245, 248, 0.7);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 70px 70px 70px 70px;
+            box-shadow: 0 30px 60px -10px rgba(190, 60, 90, 0.4),
+                        0 0 0 2px rgba(255, 255, 255, 0.9) inset,
+                        0 0 0 5px rgba(255, 200, 215, 0.4);
+            padding: clamp(28px, 7vw, 60px) clamp(20px, 5vw, 45px);
+            text-align: center;
+            border: 1px solid rgba(255, 182, 193, 0.8);
+            z-index: 20;
+            position: relative;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 9vw, 3.6rem);
+            font-weight: 800;
+            background: linear-gradient(145deg, #b32e54, #ff4f75, #c63b5e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 15px rgba(255, 140, 170, 0.3);
+        }
+
+        .verse {
+            font-size: clamp(1rem, 3.8vw, 1.3rem);
+            color: #ac4f6a;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            background: rgba(255,255,240,0.3);
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+
+        .names {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 14px 30px;
+            border-radius: 80px;
+            box-shadow: 0 15px 25px rgba(170, 70, 100, 0.15), inset 0 1px 4px white;
+            margin-bottom: 2rem;
+            border: 1px solid #ffdae2;
+            backdrop-filter: blur(5px);
+        }
+
+        .names span {
+            font-weight: 700;
+            color: #a03558;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            text-shadow: 0 2px 5px #ffb6c1;
+        }
+
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 2rem;
+            animation: pulse 1.8s infinite;
+            filter: drop-shadow(0 0 5px #ff8095);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .question {
+            font-size: clamp(1.7rem, 7vw, 2.8rem);
+            font-weight: 700;
+            color: #631f36;
+            margin: 25px 0 25px;
+            background: linear-gradient(to right, #972b4b, #c72e5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 10px rgba(255, 200, 220, 0.5);
+        }
+
+        /* BUTTON GROUP — spacious playground for the elusive 'no' */
+        .button-group {
+            position: relative;
+            height: 270px; 
+            width: 100%;
+            margin: 30px 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 230, 240, 0.2);
+            border-radius: 60px;
+            border: 2px dashed rgba(255, 140, 170, 0.3);
+        }
+
+        .yes-btn {
+            font-size: clamp(1.5rem, 6vw, 2.4rem);
+            font-weight: 800;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 80px;
+            cursor: pointer;
+            background: linear-gradient(145deg, #ff4d6d, #ff1f4f);
+            color: white;
+            box-shadow: 0 15px 30px #ff4d6d66, 0 4px 0 0 #a1334b;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 20;
+            letter-spacing: 2px;
+            border: 2px solid #ffeef2;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.07) translateY(-3px);
+            box-shadow: 0 22px 35px #ff4d6daa, 0 6px 0 0 #a1334b;
+        }
+
+        .yes-btn:active {
+            transform: scale(1) translateY(4px);
+            box-shadow: 0 10px 20px #ff4d6d99, 0 2px 0 0 #a1334b;
+        }
+
+        /* NO BUTTON — elegantly styled, impossible to catch */
+        .no-btn {
+            position: absolute;
+            font-size: clamp(1.2rem, 5vw, 1.9rem);
+            font-weight: 600;
+            padding: 12px 38px;
+            border: 2px solid #ffb8c9;
+            border-radius: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #b13e5e;
+            cursor: default;
+            z-index: 25;
+            white-space: nowrap;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05), 0 2px 0 0 #e0a7b5;
+            transition: all 0.18s ease-out; /* snappy movement */
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.5px;
+            border-width: 2px;
+        }
+
+        /* POPUP — dreamy & romantic */
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(120, 30, 50, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            padding: 15px;
+        }
+
+        .popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-card {
+            background: rgba(255, 250, 252, 0.95);
+            backdrop-filter: blur(8px);
+            width: min(550px, 95%);
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 40px 30px 45px;
+            border-radius: 70px;
+            text-align: center;
+            transform: translateY(35px) scale(0.96);
+            transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 40px 70px #ad3f5e80, 0 0 0 6px #ffdae4, 0 0 0 10px white;
+            border: 2px solid white;
+        }
+
+        .popup-overlay.show .popup-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .popup-card h2 {
+            color: #b23b5c;
+            font-size: clamp(1.9rem, 6vw, 2.8rem);
+            margin-bottom: 25px;
+            line-height: 1.3;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .popup-card h2 span {
+            background: linear-gradient(145deg, #ffb6c1, #ffd9e2);
+            padding: 5px 18px;
+            border-radius: 80px;
+            font-size: 0.8em;
+            color: #791f3d;
+        }
+
+        .beautiful-list {
+            list-style: none;
+            text-align: left;
+            background: rgba(255, 225, 235, 0.8);
+            padding: 30px 25px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            border: 2px solid white;
+        }
+
+        .beautiful-list li {
+            margin-bottom: 16px;
+            color: #4f1e30;
+            font-size: clamp(1.1rem, 3.8vw, 1.4rem);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #ffb0c0;
+        }
+        .beautiful-list li:last-child { border-bottom: none; }
+
+        .beautiful-list li::before {
+            content: "🌸";
+            font-size: 1.3rem;
+            filter: drop-shadow(0 2px 2px #ff8da1);
+        }
+
+        .close-popup {
+            background: linear-gradient(145deg, #ff5e7f, #fc3f67);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 80px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 20px #ff4d6d99, 0 4px 0 0 #a82b4b;
+            border: 2px solid #ffeef2;
+        }
+
+        .close-popup:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 12px #ff4d6d99, 0 1px 0 0 #a82b4b;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            color: #a54762;
+            font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+            font-style: italic;
+            opacity: 0.8;
+            background: rgba(255, 215, 225, 0.5);
+            padding: 8px 20px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- floating background romance -->
+    <div class="floating-heart heart-1">✨</div>
+    <div class="floating-heart heart-2">💖</div>
+    <div class="floating-heart heart-3">🌸</div>
+
+    <div class="proposal-card">
+        <h1>valentine's promise</h1>
+        <div class="verse">for the one who holds my heart</div>
+
+        <div class="names">
+            <span>Khadija</span>
+            <span class="heart-icon">❤️</span>
+            <span>Abdulah</span>
+        </div>
+
+        <div class="question">
+            will you be my valentine?
+        </div>
+
+        <!-- button group holds both buttons -->
+        <div class="button-group" id="buttonGroup">
+            <button class="yes-btn" id="yesBtn">YES 💖</button>
+            <button class="no-btn" id="noBtn">no 💔</button>
+        </div>
+
+        <div class="footer-note">
+            (the 'no' button loves to play hide and seek)
+        </div>
+    </div>
+
+    <!-- popup — with more heartfelt, effective text -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-card">
+            <h2>you said YES! <span>my love</span></h2>
+
+            <ul class="beautiful-list">
+                <li>the way your eyes sparkle when you smile — my favorite sight</li>
+                <li>your voice, like warm honey, makes every moment sweet</li>
+                <li>the kindness you carry — it heals and inspires me</li>
+                <li>every sunrise feels more beautiful because i share it with you</li>
+                <li>your laugh is the melody that my heart dances to</li>
+                <li>with you, even silence feels like a conversation</li>
+                <li>Khadija, you are my today, my tomorrow, and my forever</li>
+                <li>thank you for being the most beautiful part of my life</li>
+            </ul>
+
+            <button class="close-popup" id="closePopupBtn">close &nbsp; 💕</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const noButton = document.getElementById('noBtn');
+            const yesButton = document.getElementById('yesBtn');
+            const popup = document.getElementById('popupOverlay');
+            const closeBtn = document.getElementById('closePopupBtn');
+            const buttonGroup = document.getElementById('buttonGroup');
+
+            // --- style for movement
+            noButton.style.position = 'absolute';
+            noButton.style.transition = 'all 0.15s ease-out';
+            noButton.style.zIndex = '30';
+
+            /**
+             * Core movement: places 'no' button randomly without overlapping YES
+             */
+            function moveNoButton() {
+                const groupRect = buttonGroup.getBoundingClientRect();
+                const yesRect = yesButton.getBoundingClientRect();
+                const noWidth = noButton.offsetWidth;
+                const noHeight = noButton.offsetHeight;
+
+                // Safe zone boundaries
+                const minX = 15;
+                const minY = 10;
+                const maxX = groupRect.width - noWidth - 15;
+                const maxY = groupRect.height - noHeight - 15;
+
+                // If there's no space, abort (but there will be)
+                if (maxX < minX || maxY < minY) return;
+
+                let newLeft, newTop;
+                let overlapping = true;
+                let attempts = 0;
+
+                // Yes button coordinates relative to group
+                const yL = yesRect.left - groupRect.left;
+                const yT = yesRect.top - groupRect.top;
+                const yR = yL + yesRect.width;
+                const yB = yT + yesRect.height;
+
+                // buffer to ensure no visual overlap (generous)
+                const buffer = 30;
+
+                while (overlapping && attempts < 70) {
+                    newLeft = minX + Math.random() * (maxX - minX);
+                    newTop = minY + Math.random() * (maxY - minY);
+
+                    const nL = newLeft;
+                    const nT = newTop;
+                    const nR = nL + noWidth;
+                    const nB = nT + noHeight;
+
+                    // check overlap with padding
+                    const hit = !(
+                        nR < yL - buffer ||
+                        nL > yR + buffer ||
+                        nB < yT - buffer ||
+                        nT > yB + buffer
+                    );
+
+                    if (!hit) {
+                        overlapping = false;
+                    }
+                    attempts++;
+                }
+
+                // apply new position (even if overlapping after many attempts, just use last attempt)
+                noButton.style.left = newLeft + 'px';
+                noButton.style.top = newTop + 'px';
+            }
+
+            // --- triggers: move on hover, touch, click (ensuring no click works)
+            noButton.addEventListener('mouseover', moveNoButton);
+            noButton.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            }, { passive: false });
+            noButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            });
+
+            // --- YES button action
+            yesButton.addEventListener('click', () => {
+                popup.classList.add('show');
+            });
+            yesButton.addEventListener('touchstart', (e) => {
+                e.preventDefault();  // avoid any weirdness
+                popup.classList.add('show');
+            });
+
+            // close popup
+            closeBtn.addEventListener('click', () => popup.classList.remove('show'));
+            closeBtn.addEventListener('touchstart', (e) => {
+                popup.classList.remove('show');
+            });
+
+            // click outside to close
+            popup.addEventListener('click', (e) => {
+                if (e.target === popup) popup.classList.remove('show');
+            });
+
+            // reposition on load & resize
+            window.addEventListener('load', () => {
+                setTimeout(moveNoButton, 120);
+            });
+            window.addEventListener('resize', () => {
+                // small delay for layout to settle
+                setTimeout(moveNoButton, 60);
+            });
+
+            // move on any interaction inside group (playful)
+            buttonGroup.addEventListener('mouseenter', moveNoButton);
+            buttonGroup.addEventListener('touchstart', (e) => {
+                if (e.target !== yesButton) moveNoButton();
+            });
+        })();
+    </script>
+
+    <!-- signature -->
+    <div style="position: fixed; bottom: 5px; left: 5px; opacity: 0.3; font-size: 0.85rem; color:#a03558; z-index: 100; backdrop-filter: blur(2px);">made with infinite love — Abdulah ❤️</div>
+</body>
+</html>
